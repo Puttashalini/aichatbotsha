@@ -26,6 +26,9 @@ st.title("🔍 RAG Chat with PDFs & Tools")
 
 st.sidebar.title("⚙️ Settings")
 api_key = os.getenv("GROQ_API_KEY")
+
+if not api_key:
+    api_key = st.secrets.get("GROQ_API_KEY", "")
 uploaded_files = st.sidebar.file_uploader("Upload PDFs", type="pdf", accept_multiple_files=True)
 
 # ==================== VECTOR STORE ====================
